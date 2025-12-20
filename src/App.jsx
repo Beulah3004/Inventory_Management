@@ -1,33 +1,74 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
-import "bootstrap/dist/css/bootstrap.min.css";
-import "./App.css"
-import Dashboard from "./pages/Dashboard"
-import Header from "./components/Header";
-import Sidebar from "./components/Sidebar";
+import { Routes, Route } from "react-router-dom";
 
-// menu close and open
+import Layout from "./components/Layout";
 
-export default function App() {
+import Dashboard from "./pages/Dashboard";
+import Products from "./pages/Products";
+import Orders from "./pages/Orders";
+import Messages from "./pages/Messages";
+import Notifications from "./pages/Notifications";
+import Settings from "./pages/Settings";
 
-
-
+function App() {
   return (
-    <BrowserRouter>
-      <Header />
-      <div className="main d-flex">
-        <div className="sidebarwrapper">
-          <Sidebar />
-        </div>
+    <Routes>
 
-        <div className="content">
-          <Routes>
-            < Route path="/" exact={true} element={<Dashboard />} />
-            <Route path="/dashboard" exact={true} element={<Dashboard />} />
-          </Routes>
-        </div>
-      </div>
-    </BrowserRouter>
+      <Route
+        path="/"
+        element={
+          <Layout>
+            <Dashboard />
+          </Layout>
+        }
+      />
+
+      <Route
+        path="/products"
+        element={
+          <Layout>
+            <Products />
+          </Layout>
+        }
+      />
+
+      <Route
+        path="/orders"
+        element={
+          <Layout>
+            <Orders />
+          </Layout>
+        }
+      />
+
+      <Route
+        path="/messages"
+        element={
+          <Layout>
+            <Messages />
+          </Layout>
+        }
+      />
+
+      <Route
+        path="/notifications"
+        element={
+          <Layout>
+            <Notifications />
+          </Layout>
+        }
+      />
+
+      <Route
+        path="/settings"
+        element={
+          <Layout>
+            <Settings />
+          </Layout>
+        }
+      />
+
+    </Routes>
   );
 }
 
-
+export default App;
